@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多能工の庭師 マルじゅん | 剪定・伐採・草刈り</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Noto+Serif+JP:wght@400;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0e1a0e;
+      --bg2:       #132013;
+      --accent:    #4a9e4a;
+      --accent2:   #8bc34a;
+      --text:      #f0f7f0;
+      --muted:     #a0b8a0;
+      --border:    rgba(74,158,74,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(14,26,14,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 1.1rem; letter-spacing: 0.08em;
+      color: var(--accent2);
+    }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      margin-left: 2rem; letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent2); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; text-align: center;
+    }
+    #hero img.hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.28;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(14,26,14,0.3) 0%, rgba(14,26,14,0.85) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 0 1rem; }
+    .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.3em; color: var(--accent2);
+      text-transform: uppercase; margin-bottom: 1.2rem;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.25;
+      opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-title span { color: var(--accent2); }
+    .hero-desc {
+      margin-top: 1.4rem; font-size: 1rem; color: var(--muted);
+      opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-cta {
+      display: inline-block; margin-top: 2.5rem;
+      padding: 0.9rem 2.5rem;
+      background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em;
+      border: none; border-radius: 2px; cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .hero-cta:hover { background: var(--accent2); transform: translateY(-2px); }
+
+    /* ── STATS BAR ── */
+    #stats {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; justify-content: space-around;
+      padding: 2.5rem 1rem; gap: 1rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem; font-weight: 900; color: var(--accent2);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; letter-spacing: 0.1em; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.35em; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700; margin-bottom: 3rem;
+    }
+    .section-title span { color: var(--accent2); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem;
+      color: var(--accent2);
+    }
+    .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+
+    /* ── STRENGTHS ── */
+    #strengths { background: var(--bg2); }
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+    .strength-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .strength-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem; font-weight: 900; color: var(--border);
+      line-height: 1; flex-shrink: 0;
+    }
+    .strength-text h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .strength-text p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── FLOW ── */
+    #flow { background: var(--bg); }
+    .flow-steps {
+      max-width: 700px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .flow-step {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      position: relative; padding-bottom: 2.5rem;
+    }
+    .flow-step:last-child { padding-bottom: 0; }
+    .flow-step::before {
+      content: '';
+      position: absolute; left: 1.4rem; top: 2.8rem;
+      width: 2px; height: calc(100% - 2.8rem);
+      background: var(--border);
+    }
+    .flow-step:last-child::before { display: none; }
+    .step-num {
+      width: 2.8rem; height: 2.8rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step-body h3 { font-weight: 700; margin-bottom: 0.3rem; padding-top: 0.4rem; }
+    .step-body p { font-size: 0.87rem; color: var(--muted); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-inner {
+      max-width: 700px; margin: 0 auto;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 4px; padding: 2.5rem;
+    }
+    .about-table { width: 100%; border-collapse: collapse; }
+    .about-table tr { border-bottom: 1px solid var(--border); }
+    .about-table tr:last-child { border-bottom: none; }
+    .about-table td { padding: 0.85rem 0.5rem; font-size: 0.9rem; }
+    .about-table td:first-child { color: var(--muted); width: 35%; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .form-group { margin-bottom: 1.4rem; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 3px; padding: 0.8rem 1rem;
+      font-family: 'Noto Sans JP', sans-serif; font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .form-group textarea { height: 140px; resize: vertical; }
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 3px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1rem; font-weight: 700; letter-spacing: 0.08em;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--accent2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f08; text-align: center;
+      padding: 2rem; font-size: 0.78rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      #hero { height: 100svh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">MARUJUN</div>
+  <nav>
+    <a href="#services">サービス</a>
+    <a href="#strengths">強み</a>
+    <a href="#flow">流れ</a>
+    <a href="#about">会社概要</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <img
+    class="hero-bg"
+    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&fit=crop&q=80"
+    alt="庭の風景"
+  >
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-sub">Gardening Professional</p>
+    <h1 class="hero-title">あなたの庭を、<br><span>もっと美しく。</span></h1>
+    <p class="hero-desc">剪定・伐採・草刈り　丁寧な仕事で、緑を整えます。</p>
+    <a href="#contact" class="hero-cta">無料相談はこちら</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">2,700<span style="font-size:1rem">+</span></div>
+      <div class="stat-label">施工実績</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3,800<span style="font-size:1rem">+</span></div>
+      <div class="stat-label">フォロワー</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">365</div>
+      <div class="stat-label">日対応</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">円 無料見積</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label reveal">Services</p>
+  <h2 class="section-title reveal">対応<span>サービス</span></h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">✂️</div>
+      <div class="service-name">剪定</div>
+      <p class="service-desc">樹木・生け垣・庭木の形を整えます。美しいシルエットをキープし、木の健康も守ります。</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🪓</div>
+      <div class="service-name">伐採・抜根</div>
+      <p class="service-desc">大きくなりすぎた木や不要な樹木を安全に伐採。根の除去まで対応します。</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">草刈り・除草</div>
+      <p class="service-desc">雑草の刈り取りから除草まで。スッキリきれいなお庭に仕上げます。</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏡</div>
+      <div class="service-name">庭の総合管理</div>
+      <p class="service-desc">定期的なお手入れプランもご相談ください。年間を通して美しい庭を維持します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <p class="section-label reveal">Why Choose Us</p>
+  <h2 class="section-title reveal">選ばれる<span>理由</span></h2>
+  <div class="strengths-grid">
+    <div class="strength-item reveal">
+      <div class="strength-num">01</div>
+      <div class="strength-text">
+        <h3>多能工だから一括対応</h3>
+        <p>剪定から草刈り、伐採まで1人で対応。複数業者を呼ぶ手間がありません。</p>
+      </div>
+    </div>
+    <div class="strength-item reveal">
+      <div class="strength-num">02</div>
+      <div class="strength-text">
+        <h3>丁寧な仕事</h3>
+        <p>2,700件以上の実績。お客様の声を大切に、毎回誠実に向き合います。</p>
+      </div>
+    </div>
+    <div class="strength-item reveal">
+      <div class="strength-num">03</div>
+      <div class="strength-text">
+        <h3>わかりやすい料金</h3>
+        <p>見積は無料。作業前にしっかりご説明するので、安心してお任せいただけます。</p>
+      </div>
+    </div>
+    <div class="strength-item reveal">
+      <div class="strength-num">04</div>
+      <div class="strength-text">
+        <h3>スピード対応</h3>
+        <p>お問い合わせから最短でお伺い。急ぎのご依頼もお気軽にご相談ください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <p class="section-label reveal">Flow</p>
+  <h2 class="section-title reveal">ご依頼の<span>流れ</span></h2>
+  <div class="flow-steps">
+    <div class="flow-step reveal">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>お問い合わせ</h3>
+        <p>フォームまたはDMからお気軽にご連絡ください。</p>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>現地確認・お見積り（無料）</h3>
+        <p>現場を見て、わかりやすく料金をご説明します。</p>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>作業実施</h3>
+        <p>丁寧・スピーディーに作業を進めます。</p>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>完了・アフターフォロー</h3>
+        <p>仕上がりをご確認いただき、定期管理のご相談も承ります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-title reveal">会社<span>概要</span></h2>
+  <div class="about-inner reveal">
+    <table class="about-table">
+      <tr><td>屋号</td><td>多能工の庭師 マルじゅん</td></tr>
+      <tr><td>代表</td><td>マルじゅん</td></tr>
+      <tr><td>業種</td><td>造園・剪定・伐採・草刈り</td></tr>
+      <tr><td>対応エリア</td><td>ご相談ください</td></tr>
+      <tr><td>Instagram</td><td>@ma_ru9995jun_ang5</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Contact</p>
+  <h2 class="section-title reveal">お問い合わせ</h2>
+  <div class="contact-inner reveal">
+    <div class="form-group">
+      <label>お名前</label>
+      <input type="text" placeholder="山田 太郎">
+    </div>
+    <div class="form-group">
+      <label>メールアドレス</label>
+      <input type="email" placeholder="example@mail.com">
+    </div>
+    <div class="form-group">
+      <label>ご依頼内容</label>
+      <select>
+        <option value="">選択してください</option>
+        <option>剪定</option>
+        <option>伐採・抜根</option>
+        <option>草刈り・除草</option>
+        <option>定期管理</option>
+        <option>その他</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>メッセージ</label>
+      <textarea placeholder="お庭の状況や、ご希望をお気軽にどうぞ。"></textarea>
+    </div>
+    <button class="form-submit">送信する</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 多能工の庭師 マルじゅん. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
